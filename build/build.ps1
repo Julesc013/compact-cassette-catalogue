@@ -5,6 +5,8 @@ param(
     [string]$Configuration = 'Release',
     [ValidateSet('minimal', 'normal', 'detailed', 'diagnostic')]
     [string]$Verbosity = 'minimal',
+    [string]$MSBuildPath,
+    [switch]$AllowCompatibleFallback,
     [switch]$Rebuild
 )
 
@@ -12,10 +14,8 @@ Set-StrictMode -Version 2.0
 $ErrorActionPreference = 'Stop'
 
 $repositoryRoot = Split-Path -Parent $PSScriptRoot
-$manifestPath = Join-Path $PSScriptRoot 'lanes.json'
-$manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
+$manifest = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'lanes.json') -Raw | ConvertFrom-Json
 $lanes = @($manifest.lanes)
-
 if (-not [string]::IsNullOrWhiteSpace($Lane)) {
     $lanes = @($lanes | Where-Object { $_.id -ceq $Lane })
     if ($lanes.Count -eq 0) {
@@ -24,22 +24,43 @@ if (-not [string]::IsNullOrWhiteSpace($Lane)) {
     }
 }
 
-$msbuild = & (Join-Path $PSScriptRoot 'resolve-msbuild.ps1')
+$projectPath = Join-Path $repositoryRoot ([string]$manifest.sourceProject)
+if (-not (Test-Path -LiteralPath $projectPath -PathType Leaf)) {
+    throw "The original C3 project was not found: $projectPath"
+}
+
 $target = if ($Rebuild) { 'Rebuild' } else { 'Build' }
-
 foreach ($buildLane in $lanes) {
-    $projectPath = Join-Path $repositoryRoot ([string]$buildLane.project)
-    if (-not (Test-Path -LiteralPath $projectPath -PathType Leaf)) {
-        throw "Build lane '$($buildLane.id)' references missing project '$projectPath'."
+    $resolveArguments = @{
+        Toolset = [string]$buildLane.toolset
+        AllowCompatibleFallback = $AllowCompatibleFallback
     }
+    if (-not [string]::IsNullOrWhiteSpace($MSBuildPath)) {
+        $resolveArguments.MSBuildPath = $MSBuildPath
+    }
+    $msbuild = & (Join-Path $PSScriptRoot 'resolve-msbuild.ps1') @resolveArguments
 
-    Write-Host "Building $($buildLane.id): $Configuration|$($buildLane.platform)"
+    $outputPath = Join-Path $repositoryRoot "artifacts\bin\$($buildLane.id)\$Configuration"
+    $intermediatePath = Join-Path $repositoryRoot "artifacts\obj\$($buildLane.id)\$Configuration"
+    $appConfigPath = Join-Path $repositoryRoot ([string]$buildLane.appConfig)
+    if (-not (Test-Path -LiteralPath $appConfigPath -PathType Leaf)) {
+        throw "Build lane '$($buildLane.id)' references missing AppConfig '$appConfigPath'."
+    }
+    New-Item -ItemType Directory -Path $outputPath -Force | Out-Null
+    New-Item -ItemType Directory -Path $intermediatePath -Force | Out-Null
+
+    Write-Host "Building $($buildLane.id) from the original project with $msbuild"
     & $msbuild `
         $projectPath `
         "/t:$target" `
         "/p:Configuration=$Configuration" `
         "/p:Platform=$($buildLane.platform)" `
-        '/m' `
+        "/p:PlatformTarget=$($buildLane.platformTarget)" `
+        "/p:TargetFrameworkVersion=$($buildLane.targetFramework)" `
+        "/p:AppConfig=$appConfigPath" `
+        "/p:OutputPath=$outputPath\" `
+        "/p:IntermediateOutputPath=$intermediatePath\" `
+        '/p:UseSharedCompilation=false' `
         "/v:$Verbosity" `
         '/nologo'
 
@@ -48,18 +69,4 @@ foreach ($buildLane in $lanes) {
     }
 }
 
-$toolProject = Join-Path $repositoryRoot 'src\C3.Cli\C3.Cli.csproj'
-Write-Host "Building C3 CLI: $Configuration|AnyCPU"
-& $msbuild `
-    $toolProject `
-    "/t:$target" `
-    "/p:Configuration=$Configuration" `
-    '/p:Platform=AnyCPU' `
-    '/m' `
-    "/v:$Verbosity" `
-    '/nologo'
-if ($LASTEXITCODE -ne 0) {
-    throw "C3 CLI build failed with exit code $LASTEXITCODE."
-}
-
-Write-Host "Built $($lanes.Count) C3 lane(s) and the shared catalogue CLI."
+Write-Host "Built $($lanes.Count) source-identical C3 lane(s)."

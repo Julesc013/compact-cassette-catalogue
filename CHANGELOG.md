@@ -1,287 +1,71 @@
 # Compact Cassette Catalogue
 
+## 14 December 2026 · Repository maintenance
+
+Restored the 1.x production baseline to master. Retained the existing Beta 1
+update feed, both development histories and all release tags. No new user build
+was published. See the [current board](TODO.md) for release status.
+
+## C3 1.3 legacy maintenance
+
+
+### Version 1.3.0 Alpha 1 - 5 August 2026
+
+Alpha 1 is an intentionally unpublished source checkpoint for the recovered
+legacy maintenance programme. It does not contain the planned runtime repairs
+and is not advertised to existing C3 users.
+
+- Reconstructed `dev/1.x` from safe post-release tip `58a5b7d...`, retaining all
+  eleven documentation-only commits after the manually qualified `v1.2.0b1`
+  tag instead of starting from the broad unpublished 1.2.1-era refactor.
+- Distinguished exact package source `509c9ec...`, qualified release checkpoint
+  `2413e913...`, and development baseline `58a5b7d...`; proved that their
+  production trees are identical.
+- Preserved the superseded refactor tip exactly under annotated archival tag
+  `archive/1x-refactor-attempt-2026-08-03`.
+- Defined `legacy/1.x` as the qualified checkpoint ledger: initially the release
+  tag, then the evidence-only qualified 58a-derived reconstruction checkpoint.
+- Defined the final 1.x maintenance constitution: original VB.NET WinForms
+  application, forms, filenames, DataSet model, settings, resources, assembly
+  identity, and catalogue format 1.1.0 remain authoritative.
+- Added a severity-classified salvage ledger for lifecycle, persistence, tape,
+  referential, counter, settings, and diagnostic repair candidates.
+- Added explicit Alpha 1, Beta 1, and stable milestone plans, including entry,
+  exit, publication, rollback, and post-1.3 freeze rules.
+- Replaced the feature-oriented TODO with a gated legacy maintenance workboard.
+- Added the catalogue 1.1.0 prose specification and XSD.
+- Added valid, invalid, culture, external-entity, and five historical catalogue
+  fixtures.
+- Added four captured historical settings profiles.
+- Added a strict compatibility corpus covering ten public 1.x releases, five
+  supported producers, four observed catalogue formats, exact source/release
+  provenance, and SHA-256 identities.
+- Added standalone .NET Framework 4.0 VB characterization tests for catalogue
+  shape, version handling, malformed XML, entity rejection, and invariant
+  decimals.
+- Added a generated baseline-genome manifest covering production paths, VB type
+  declarations, designer controls, resource keys/hashes, application identity,
+  framework references, settings, DataTables, catalogue/update constants, and
+  principal assets.
+- Added an explicit genome allow-list contract; Alpha 1 requires it to remain
+  empty.
+- Added one-project, source-identical build lanes for x86/net40, x64/net40,
+  x64/net48, and x64/net481.
+- Added lane-specific AppConfig metadata without conditional application logic.
+- Added PE architecture, target-framework, settings-parity, and no-runtime-DLL
+  checks.
+- Added reproducible download and exact verification of the official
+  `v1.2.0b1` x86 and x64 executables.
+- Kept the root three-line update feed at the actually available 1.2.0 release.
+- Recorded that VS2017 fallback builds are diagnostic only and do not replace
+  the pending authoritative VS2015/MSBuild 14 net40 gate.
+
+Known runtime data-safety and integrity defects remain assigned to Beta 1. No
+1.3 Alpha binary package is published from this checkpoint.
+
 
 
 ## Releases
-
-### Version 2.0.0 Alpha 5 - In development
-
-- Adopted compact Git checkpoint tags from Alpha 5 onward (`2.0.0a5`,
-  `2.0.0b1`, and `2.0.0rc1`) while preserving readable SemVer release labels
-  for binaries, packages, feeds, and evidence and retaining all immutable
-  historical Alpha 1-4 tags unchanged.
-- Centralized release-tag derivation and updated catalogue validation,
-  SHA-bound attestation refs, trusted-runner guards, workflows, examples, and
-  release tests so tag identity cannot drift between release subsystems.
-- Hardened the exact-package Brands driver against a cold-start accessibility-
-  tree readiness race by placing main-window focus acquisition inside its
-  bounded retry policy and allowing the real main form to finish exposing its
-  controls under post-build load.
-- Accepted canonical value semantics and added typed qualified values plus
-  partial historical dates so absence, unknown, not-applicable, known zero,
-  estimated, inferred, and date precision cannot collapse into legacy scalar
-  sentinels during whole-document convergence.
-- Separated logical catalogue validation from profile capability and
-  representability results, including explicit normalization, information-loss,
-  and unsupported classifications for direct-save and export decisions.
-- Added the first canonical document resource contract with version-bound
-  snapshots and transactions, semantic change sets, bounded typed queries,
-  stable cursors, immutable projections, and caller-supplied resource budgets.
-- Added deterministic per-entity fingerprint indexes, immutable delta
-  application, and full aggregate-root verification under a versioned ordinal
-  SHA-256 contract.
-- Added a read-only native-v2 canonical shadow projector that fingerprints
-  metadata and every Brand, model, deck, tape, side relationship, and recording
-  field, with semantic-root parity after deterministic native round trip.
-- Added the authoritative C3 2.0 grand-programme map and began the first
-  non-production canonical-foundation slice under the accepted whole-document
-  convergence architecture.
-- Added nominal document-session and durable-catalogue identities, monotonic
-  content versions, scheme-bound semantic fingerprints, explicit entity-ID
-  durability, and a disk-revision primitive without changing the active
-  catalogue mutation path.
-- Re-baselined the post-Alpha-5 programme around whole-document canonical
-  convergence before Application and frontend multiplication, with independent
-  Alpha 6-12 qualification boundaries for catalogue semantics, document
-  lifecycle, Windows shell/workflows, CLI, optional TUI disposition, and final
-  hardening.
-- Accepted the canonical catalogue/Application architecture: native-superset
-  semantics, constrained profile capabilities, honest legacy identity,
-  transaction/snapshot/query contracts, distinct state/disk/location identities,
-  and separate history, recovery, backup, and conflict mechanisms.
-- Added an exact-archive Brands workflow driver that exercises both packaged
-  Desktop lanes through real controls and proves all same-lane and cross-lane
-  save/reopen combinations without adding a second implementation path.
-- Added relative 100/125/150/200% minimum-layout and long-content stress plus a
-  fixed-color boundary, while retaining real DPI/high-contrast review as a
-  separate evidence gate.
-
-- Began the explicit workspace/document controller, command-history, undo/redo,
-  and reusable OEM+ interaction-pattern milestone. One end-to-end workflow must
-  prove both lanes before the new shell expands.
-- Accepted the shared net40/C# 7.3 WinForms presentation boundary and added
-  explicit owners for document projection, selection, views, drafts,
-  compatibility, recovery, background work, and bounded command history.
-- Replaced the mutable module-level document/service seam with one
-  instance-owned application composition root, and made untracked legacy
-  mutations invalidate unsafe undo history.
-- Added reusable field, validation, list, inspector, empty-state, feedback, and
-  progress presentations, plus a control-independent Brands workflow whose
-  create, update, and delete commands use the existing catalogue owner and
-  support checkpoint-aware undo/redo.
-- Replaced the duplicate VB Brand browse/create/edit forms with one shared C#
-  Brands workspace for both runtime lanes, with DPI-aware layout, keyboard and
-  accessibility contracts, stable multi-selection, draft-close protection, and
-  reference-safe reversible commands.
-- Added real-control Brands workflow characterization and a repeatable
-  maximum-code-space performance measurement to detect list/filter/editor
-  regressions before candidate freeze.
-
-
-### Version 2.0.0 Alpha 4 - Qualified, intentionally unpublished (2026-08-05)
-
-- Froze the candidate native-v2 namespace, XML Schema, semantic/canonical
-  invariants, security limits, support matrix, and normalization vectors.
-- Added the stable-ID native catalogue graph for brands, cassette models, deck
-  models, physical deck units, tapes, sides, and owned recordings, with exact
-  typed-reference validation and deterministic key-based migration identity.
-- Implemented one strict native-v2 reader and deterministic writer with exact
-  namespace/structure/value/reference validation, bounded XML complexity, XSD
-  and canonical-byte fixtures, and rejection coverage for unsafe input.
-- Added the native transactional store with SHA-256 revision checks, unique
-  sibling temporary files, re-open/canonical-byte verification, byte-exact
-  backups, external-edit protection, and typed failure results.
-- Implemented the read-only `v1.1-to-v2.0/1` dry run through the secure legacy
-  store, with source-hash/key-derived stable mappings, explicit-offset and
-  unknown-zone timestamp normalization evidence, typed counts/issues, source
-  byte preservation, repeated-migration byte identity, and blocking unresolved
-  relationship behavior.
-- Added transactional convert-copy migration, interruption-safe recovery,
-  machine-readable reports, explicit legacy compatibility mode, and loss-aware
-  v1.1 export that never silently replaces its source.
-- Added canonical net40/AnyCPU `c3.exe` validation, dry-run/convert migration,
-  recovery, and legacy-export commands as a thin shell over the same
-  Infrastructure owners used by the product.
-- Defined strict machine-readable portable distribution profiles and one shared
-  payload manifest, then made both deterministic ZIP lanes stage that exact
-  payload beneath a single versioned root directory.
-- Accepted the product-wide distribution doctrine and the metadata-only
-  RC-to-stable transition: stable bytes are rebuilt and fully requalified rather
-  than relabelled or claimed byte-identical to an RC.
-
-
-### Version 2.0.0 Alpha 3 - Qualified, intentionally unpublished (2026-08-04)
-
-- Made hosted tag-event checkout preserve annotated tag objects by checking out
-  the immutable event commit explicitly, and added a repository-owned workflow
-  contract that rejects regressions or unpinned third-party actions.
-- Added the dependency-free .NET 4.0/C# 7.3 `C3.Domain` substrate with opaque
-  aggregate-typed identifiers, deterministic and production generators, strict
-  UTC/optional values, stable validation issues, command contexts/results,
-  versioned change sets, and explicit undo-command semantics.
-- Accepted the native aggregate vocabulary, including separate `DeckModel` and
-  physical `DeckUnit` identities, tape-owned recordings, and legacy-key mapping
-  as an explicit migration responsibility rather than domain identity.
-- Froze all 269 exported signatures of the current VB catalogue library as a
-  deterministic reflection oracle and made unexplained API drift fail the
-  characterization gate before behavior-preserving C# ports begin.
-- Added the first mechanical C# catalogue candidate—opaque persisted revision
-  identity—and differential characterization against the still-authoritative VB
-  implementation before changing production ownership.
-- Promoted the proven C# revision identity to the sole behavior owner while
-  retaining a logic-free VB compatibility facade, and made `C3.Domain.dll` an
-  explicit version- and package-verified runtime payload in both lanes.
-- Added an independent C# document-session candidate and differential coverage
-  for every state transition, dirty/sequence rule, revision projection, event
-  count, and display-name rejection before production ownership changes.
-- Promoted the C# catalogue session to the sole document-lifecycle state owner;
-  the frozen VB facade now projects revisions and preserves compatibility event
-  identity without duplicating path, dirty, sequence, or transition logic.
-- Added a temporary side-by-side C# catalogue translation lane and mechanically
-  translated the complete Brands feature; its compiled types and members must
-  match the namespace-filtered VB API oracle before the production swap.
-- Mechanically translated the Cassette Models feature into the isolated C#
-  candidate, retaining legacy identifier construction, immutable update keys,
-  normalization, ordering, reference protection, and failure contracts.
-- Mechanically translated Decks into the isolated C# candidate, including its
-  full immutable capability/specification value and validation, identity,
-  ordering, recording-reference, and storage-failure behavior.
-- Mechanically translated Tapes and side recording values into the isolated C#
-  candidate, preserving bulk allocation, three-digit capacity, VB-compatible
-  decimal rounding, identifiers, packaged-side clearing, and mutation failures.
-- Mechanically translated the final Catalogue revision/session compatibility
-  surface into the isolated C# candidate, completing the candidate assembly for
-  whole-surface comparison before its production behavior gate.
-- Promoted the complete 269-signature C# 7.3 catalogue assembly under its
-  original project GUID and binary identity, redirected every consumer, and
-  removed the candidate harness plus all superseded VB catalogue sources.
-- Froze the 312-signature compiled Infrastructure API before its language port
-  and generalized the reflection gate to resolve layered assemblies from
-  isolated copies without locking build outputs.
-- Added the complete unpackaged C# 7.3 Infrastructure candidate as 50
-  type-focused sources across its existing feature directories, with its build
-  and 312-signature differential comparison now enforced by the normal gate.
-- Promoted the complete C# 7.3 Infrastructure assembly under its original
-  project GUID, binary identity, net40 contract, and feature directories;
-  redirected all consumers and removed the candidate plus every superseded VB
-  Infrastructure implementation.
-
-
-### Version 2.0.0 Alpha 2 - Qualified, intentionally unpublished (2026-08-04)
-
-- Began the executable C3 1.x compatibility laboratory: public-release
-  inventory, provenance-bearing fixtures, supported-baseline classification,
-  old/new reader-writer evidence, settings migration, and update-channel dry
-  runs.
-- Added a strict compatibility-corpus schema and validator covering all 10
-  public 1.x tags, exact commits/releases/assets, settings and updater profiles,
-  supported-vs-inventory-only policy, and the pre-1.x provenance of catalogue
-  formats 1.0.0, 1.0.1, and 1.0.2.
-- Added deterministic privacy-safe fixtures generated from supported official
-  writer schemas and proved that the secure production adapter loads every
-  supported producer profile.
-- Added an opt-in hash-pinned historical-binary laboratory that proves six
-  current-writer/old-reader/old-writer/current-reader rows, including separate
-  1.2 Beta 1 x86 and x64 artifacts, without redistributing or launching the old
-  applications.
-- Defined the exact maintained 1.x producer baseline and classified required
-  behavior, tolerated identity/date quirks, corrected defects, and manual/OS
-  evidence that remains pending before public Beta.
-- Adopted the permanent `master`, `dev/2.x`, `legacy/1.x`, and `dev/1.x` branch
-  contract with one schema-validated machine-readable owner and generated strict
-  updater projections.
-- Replaced the unavailable named runner-group assumption with a provider-neutral
-  trusted-runner capability contract and an isolated ephemeral fallback for
-  intentionally unpublished Alpha qualification.
-
-
-
-
-### Version 2.0.0 Alpha 1 - Qualified, intentionally unpublished (2026-08-04)
-
-- Reclassified the unpublished 1.2.1 overhaul as the C3 2.0 programme before
-  publication; no 1.2.1 release or artifact was relabelled.
-- Separated current build identity from the root 1.x update feed so legacy users
-  cannot be offered an unavailable 2.0 preview.
-- Kept catalogue writer version 1.1.0 independent from the 2.0 product version.
-- Replaced path- and CPU-scoped `My.Settings` with one versioned C3-owned profile
-  shared by both build lanes, using cross-process locking, dirty-field merging,
-  verified atomic writes, durable flush, backups, quarantine, recovery, and
-  downgrade-safe future-schema refusal.
-- Centralized create-only sibling temporary files and compact recovery names so
-  catalogue and preference transactions remain usable near the classic Windows
-  path limit without weakening same-directory atomic replacement or cleanup.
-- Added a bounded read-only importer for known C3 1.x profile locations and
-  Boolean/string schemas. It preserves source bytes, records imported/not-found/
-  invalid outcomes atomically, falls back only from invalid content, and keeps
-  discovery/access/checkpoint failures retryable.
-- Replaced numeric-only 2.x update discovery with a bounded, closed-schema JSON
-  manifest. Unpublished manifests cannot advertise assets; published manifests
-  must identify the exact tagged release, checksum file, portable packages,
-  byte lengths, lowercase SHA-256 hashes, and canonical GitHub asset URLs.
-- Added complete SemVer precedence for alpha, beta, release-candidate, stable,
-  and build-metadata identities while keeping the three-line `VERSION` API
-  isolated to existing 1.x clients.
-- Added a machine-readable release catalogue and exact `C -> E(tag) -> P`
-  transaction gates for qualification, atomic promotion, immutable tags,
-  publication, post-download verification, feed promotion, and honest failure.
-- Split development, candidate, post-promotion, and tag verification into
-  distinct release-gate contexts so a lighter development run cannot satisfy a
-  checkpoint gate.
-- Pinned every third-party workflow action to a reviewed commit, disabled
-  checkout credential persistence, and required restricted GitHub environments
-  plus a private legacy-toolchain runner before self-hosted evidence is trusted.
-- Added trusted-master topology guards, create-only SHA-bound attestation refs,
-  exact-old-object leased atomic promotion, and raw annotated-tag identity checks
-  so target scripts, ref races, or same-commit tag replacement cannot self-attest.
-
-- Reorganized C3 as a four-project modular monolith: catalogue rules,
-  infrastructure adapters, characterization tests, and shared WinForms sources.
-- Added distinct x86/.NET Framework 4.0 and x64/.NET Framework 4.8 project lanes
-  with common feature files, manifests, resources, and catalogue behavior.
-- Retired obsolete installer/uninstaller backup projects and repaired the
-  solution so every referenced project exists and builds.
-- Established canonical version/build-lane manifests, synchronized projections,
-  deterministic portable packages, SHA-256 manifests, and PE checks.
-- Added a language-neutral catalogue 1.1.0 specification plus valid, invalid,
-  culture, and XML-security fixtures.
-- Added secure temporary-state loading, verified temporary-file saving, atomic
-  replacement with backup, and external-edit conflict detection.
-- Rejected namespaced legacy catalogue rows/fields and nested scalar markup
-  instead of allowing `DataSet.ReadXml` to silently normalize nested content.
-- Added byte-exact persistence evidence for overwrite backups, external revision
-  conflicts, missing destinations, owned temporary-file cleanup, duplicate
-  keys/version rows, invalid structure, and culture-independent round trips.
-- Added typed catalogue session ownership for path, display name, revision,
-  dirty state, and document lifecycle.
-- Added bounded diagnostics, action breadcrumbs, and unhandled-exception report
-  generation.
-- Moved brand, cassette-model, deck, and tape validation and mutation behavior
-  into typed catalogue services with sole legacy `DataSet` repository adapters.
-- Prevented deletion of brands, models, and decks still referenced by dependent
-  records.
-- Made bulk tape insertion atomic, fixed per-tape sequence storage, synchronized
-  counters from actual rows, and prevented deleted identifiers being reused.
-- Removed public `DataRow` hand-offs between feature forms and replaced default
-  form instances with explicit form ownership and a single UI mutation seam.
-- Removed all remaining form-level row/table access; typed services now own tape
-  rendering, selection, counts, and mutations, while metadata writes stay in the
-  versioned XML adapter.
-- Preserved legacy cassette-model brand references stored as display names,
-  including deletion protection and migration to stable codes during rename.
-- Removed generated `My.Settings`, automatic settings-on-exit behavior, and the
-  superseded upgrade coordinator; the boundary gate now rejects reintroduction.
-- Moved update-check parsing, serialization, UTC normalization, clock-skew safety,
-  and scheduling into a tested policy.
-- Fixed Save As cancellation continuing into save, a duplicate Open dialog,
-  deck deletion writing the tape count, model notes loading from the wrong table,
-  duplicate deck combo entries, recursive application shutdown, unapplied tape
-  edits being lost on close, and console-export path failures terminating C3.
-- Expanded executable characterization to preference format, import, security,
-  recovery, retry, concurrency, and compatibility contracts; retained dependency
-  direction, WinForms-boundary enforcement, shared-project parity validation,
-  hosted repository checks, and an authoritative legacy-capable self-hosted
-  compatibility workflow.
 
 
 

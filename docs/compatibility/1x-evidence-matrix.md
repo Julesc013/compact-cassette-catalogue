@@ -1,144 +1,70 @@
 # C3 1.x compatibility evidence matrix
 
-Status: **Alpha 2 automated laboratory complete; owner/OS workflow evidence remains pending**
+This matrix distinguishes existing historical evidence from proof still needed
+for C3 1.3.0. Exact public artifact metadata is maintained in
+`fixtures/compatibility/1x/corpus.v1.json`; catalogue examples live under
+`fixtures/catalogues/v1.1.0`; settings examples live under `fixtures/settings`.
 
-The canonical machine owner is
-[`fixtures/compatibility/1x/corpus.v1.json`](../../fixtures/compatibility/1x/corpus.v1.json).
-This document explains its policy and evidence; it cannot widen the corpus.
+## Producer baseline
 
-## Exact support baseline
+| Producer | Catalogue format | 1.3 obligation | Current evidence |
+| --- | --- | --- | --- |
+| `v1.0.0` | 1.1.0 | Read and preserve represented values | Public artifact provenance recorded; execution pending |
+| `v1.1.0` | 1.1.0 | Read and preserve represented values | Public artifact provenance recorded; execution pending |
+| `v1.1.1` | 1.1.0 | Read and preserve represented values | Public artifact provenance and settings fixture recorded; execution pending |
+| `v1.1.2` | 1.1.0 | Stable compatibility oracle; read 1.3 output | Public artifact provenance/settings fixture recorded; bidirectional execution pending |
+| `v1.2.0b1` x86 | 1.1.0 | Direct behavioural baseline; read 1.3 output | Manually qualified release evidence and official SHA-256 recorded |
+| `v1.2.0b1` x64 | 1.1.0 | Direct x64/net40 baseline; read 1.3 output | Manually qualified release evidence and official SHA-256 recorded |
 
-C3 2.0 supports catalogue files produced by these public C3 1.x checkpoints:
+Older prerelease producers in the corpus are inventory-only unless a retained
+real catalogue demonstrates a compatibility requirement not represented by the
+supported producer set.
 
-| Producer | Public status | Runtime/CPU | Catalogue format | Automated artifact rows |
-| --- | --- | --- | --- | ---: |
-| `v1.0.0` | stable | .NET Framework 4.6 / AnyCPU | `1.1.0` | 1 |
-| `v1.1.0` | stable | .NET Framework 4.6 / AnyCPU | `1.1.0` | 1 |
-| `v1.1.1` | stable | .NET Framework 4.6 / AnyCPU | `1.1.0` | 1 |
-| `v1.1.2` | stable | .NET Framework 4.6 / AnyCPU | `1.1.0` | 1 |
-| `v1.2.0b1` | maintained public Beta 1 | .NET Framework 4.0 / x86 and x64 | `1.1.0` | 2 |
+## Reader/writer matrix to execute
 
-The public prereleases `v1.0.0b1` through `v1.0.0b4` and `v1.1.0b1` are
-inventoried with exact source and artifact identities, but are not independent
-support targets. They emit the same `1.1.0` format and precede a supported
-stable producer. This avoids implying that every historical preview is a
-permanent maintenance baseline.
+| Writer | v1.1.2 reader | v1.2.0b1 x86 reader | v1.2.0b1 x64 reader | 1.3 readers |
+| --- | --- | --- | --- | --- |
+| Canonical fixture | Required | Required | Required | Every lane |
+| v1.1.2 | Self-check | Required | Required | Every lane |
+| v1.2.0b1 x86 | Required | Self-check | Required | Every lane |
+| v1.2.0b1 x64 | Required | Required | Self-check | Every lane |
+| 1.3 x86/net40 | Required | Required | Required | Every lane |
+| 1.3 x64/net40 | Required | Required | Required | Every lane |
+| 1.3 x64/net48 | Required | Required | Required | Every lane |
+| 1.3 x64/net481 | Required | Required | Required | Every lane |
 
-Format identifiers `1.0.0`, `1.0.1`, and `1.0.2` are real, but their hash-pinned
-producers are public C3 `0.1.0`, `0.2.0`, and `0.3.0` binaries bundled under the
-`v0.5.4` release. They are archival pre-1.x provenance, not part of the C3 1.x
-compatibility promise. C3 2.0 currently rejects them distinctly instead of
-guessing a migration. Supporting them later requires a separate accepted import
-profile and fixtures.
+Every cell means open, inspect key values, perform a copy-only save where safe,
+reopen, and compare identifiers, dates, notes, recordings, relationships, table
+order, column order, and primitive XML representations. Tests use copies only.
 
-## Executable catalogue matrix
+## Settings transitions
 
-The maintained-machine Alpha 2 run completed six exact artifact rows:
-
-```text
-production LegacyXmlCatalogueStore writer
-  -> v1.0.0 reader/writer
-  -> production LegacyXmlCatalogueStore reader
-
-production LegacyXmlCatalogueStore writer
-  -> v1.1.0 reader/writer
-  -> production LegacyXmlCatalogueStore reader
-
-production LegacyXmlCatalogueStore writer
-  -> v1.1.1 reader/writer
-  -> production LegacyXmlCatalogueStore reader
-
-production LegacyXmlCatalogueStore writer
-  -> v1.1.2 reader/writer
-  -> production LegacyXmlCatalogueStore reader
-
-production LegacyXmlCatalogueStore writer
-  -> v1.2.0b1 x86 reader/writer
-  -> production LegacyXmlCatalogueStore reader
-
-production LegacyXmlCatalogueStore writer
-  -> v1.2.0b1 x64 reader/writer
-  -> production LegacyXmlCatalogueStore reader
-```
-
-Before executing an old binary, the harness verifies the corpus byte length and
-SHA-256, then checks its embedded product/stage/catalogue constants. It invokes
-only the known `varGlobals` schema and `DataSet` read/write path in a disposable
-process of the correct architecture; it does not launch forms or perform an
-update check. The resulting file must reopen through C3 2.0's secure production
-adapter with the expected brand, model, deck, and tape counts.
-
-Both current lanes build and carry a byte-identical `C3.Infrastructure.dll`, so
-the v1.1 adapter has one implementation owner. The historical `v1.2.0b1` x86 and
-x64 artifacts are nevertheless tested independently. Packaged UI workflow and
-minimum-OS results remain separate manual evidence, not inferred from this
-library-level matrix.
-
-## Settings matrix
-
-| Historical profile | Producers | Automated evidence |
+| Source profile | Target | Required result |
 | --- | --- | --- |
-| message Boolean + directory String | 1.0.x and 1.1 Beta 1 | exact fixture, bounded reader, unchanged source bytes |
-| plus update Boolean | 1.1.0 and 1.1.1 | exact fixture, Boolean-to-policy mapping, unchanged source bytes |
-| update String + last-check DateTime | 1.1.2 and 1.2 Beta 1 | two exact fixtures, empty/date handling, unchanged source bytes |
+| v1.0.0 two-field | 1.3 x86/net40 | known preferences retained; missing values take safe defaults |
+| v1.1.1 Boolean update policy | 1.3 x86/net40 | policy normalizes without startup network access |
+| v1.1.2 scheduled update | 1.3 x86/net40 | message, directory, schedule, and timestamp retained |
+| v1.2.0b1 x86 | 1.3 x86/net40 | all four settings retained |
+| v1.2.0b1 x64/net40 | 1.3 x64/net40 | all four settings retained |
+| 1.3 x64/net40 | 1.3 x64/net48 | all settings retained |
+| 1.3 x64/net48 | 1.3 x64/net481 | all settings retained |
+| absent profile | every lane | clean defaults, no network request |
+| corrupt/inaccessible profile | every lane | startup succeeds; retry remains armed |
 
-The importer also proves missing, malformed, oversized, nested, newer-invalid
-fallback, locked/unavailable, repeated initialization, failed-checkpoint retry,
-and cross-instance merge behavior. An imported/not-found/invalid outcome is
-checkpointed atomically; transient discovery/access/save failures remain
-retryable. No legacy `user.config` is changed or deleted.
+Real profile tests must run under isolated disposable Windows user profiles.
+Fixture validation alone does not prove `My.Settings.Upgrade()` path discovery.
 
-## Update and promotion matrix
+## Current recovery evidence
 
-The inventory distinguishes no updater, unconditional legacy text-feed checks,
-Boolean-gated checks, scheduled checks, and the hardened 1.2 behavior. The
-three-line root/legacy feed remains on 1.x. C3 2.x uses bounded channel manifests
-and never publishes an alpha manifest.
+- `RELEASE_VALIDATION_1.2.0.md` identifies the manually validated source commit,
+  MSBuild 14.0.25420.1, x86/x64 PE results, smoke tests, workflow tests, settings
+  persistence, blocked-network behaviour, and exact hashes.
+- `build/download-baseline-assets.ps1` retrieves the two official tagged EXEs
+  and verifies both their sizes and recorded SHA-256 values.
+- `build/validate-compatibility-corpus.ps1` checks provenance and fixture hashes.
+- `build/test.ps1` builds and runs the safe standalone XML characterization tests.
+- `build/validate-baseline-genome.ps1` prevents drift from the qualified program
+  while compatibility work is implemented.
 
-Repository tests cover update identity precedence, malformed/unsafe manifests,
-channel-bound endpoints, unavailable network sources, candidate/tag/post
-promotion dry runs, feed ownership, and create-only SHA-bound transport. These
-are protocol tests; no test rewrites or contacts the live legacy feed.
-
-## Behavior classification
-
-### Required behavior
-
-- read and write the supported unqualified XML `Catalogue`/`1.1.0` profile;
-- preserve represented brand/model/deck/tape values across the legacy round trip;
-- keep product identity metadata informational and independent from file format;
-- normalize derived counters from actual rows rather than trust stale values;
-- preserve legacy settings sources while mapping known values into the C3-owned profile; and
-- isolate 1.x and 2.x update publication so an unpublished preview is never advertised.
-
-### Tolerated legacy quirks
-
-- supported prerelease artifacts sometimes report `Release` internally;
-- `v1.2.0b1` reports product `1.2.0 / Release` despite its Beta 1 tag/release; and
-- historical informational date strings were culture-dependent.
-
-These are accepted as input metadata. They do not define current product stage
-or parsing culture.
-
-### Defects corrected, not preserved
-
-- 1.1.2's elapsed-time sign causes scheduled checks to run too frequently;
-- several 1.x clients treat any unequal remote version as newer;
-- historical XML loading was not hardened against hostile structure;
-- historical saving was not transactional or externally revision-aware; and
-- historical mutable counters and UI globals could diverge from actual rows.
-
-Regression tests preserve the corrected safety/result contract, not the defect.
-
-## Explicitly pending evidence
-
-Before public Beta 1, the owner still validates the exact frozen packages for:
-
-- Windows XP SP3 x86 and Windows 7 SP1 x64 minimum-OS launch/workflows;
-- packaged cross-lane create/open/edit/save/reopen behavior;
-- first/repeated startup against isolated copies of real historical profiles;
-- side-by-side 1.x/2.x operation and rollback; and
-- accessibility/DPI behavior relevant to the public compatibility claim.
-
-Native-v2 conversion, v1.1 loss-aware export, and deterministic migration are
-Alpha 4 work and cannot be inferred from the completed legacy-format matrix.
+None of the pending execution cells may be marked passed from source inspection
+alone.

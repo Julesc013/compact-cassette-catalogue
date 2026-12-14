@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="14.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
-  <Import Project="..\..\build\C3.Common.props" />
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
@@ -37,80 +36,20 @@
   <ItemGroup>
     <Reference Include="System" />
     <Reference Include="System.Core" />
-    <Reference Include="System.Data" />
-    <Reference Include="System.Drawing" />
-    <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
     <Import Include="Microsoft.VisualBasic" />
     <Import Include="System" />
     <Import Include="System.Collections.Generic" />
-    <Import Include="System.Data" />
     <Import Include="System.Globalization" />
     <Import Include="System.IO" />
-    <Import Include="System.Text" />
     <Import Include="System.Text.RegularExpressions" />
     <Import Include="System.Xml" />
     <Import Include="System.Xml.Schema" />
-    <Import Include="C3.Catalogue.Catalogues" />
-    <Import Include="C3.Catalogue.Brands" />
-    <Import Include="C3.Catalogue.CassetteModels" />
-    <Import Include="C3.Catalogue.Decks" />
-    <Import Include="C3.Catalogue.Tapes" />
-    <Import Include="C3.Infrastructure.CatalogueFiles.Xml.V1_1" />
-    <Import Include="C3.Infrastructure.Preferences" />
-    <Import Include="C3.Infrastructure.Updates" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="..\..\src\Shared\Generated\VersionAssemblyInfo.g.vb">
-      <Link>Properties\VersionAssemblyInfo.g.vb</Link>
-    </Compile>
     <Compile Include="Program.vb" />
-    <Compile Include="LegacyPathTestSupport.vb" />
-    <Compile Include="Migrations\LegacyToNativeMigratorTests.vb" />
-    <Compile Include="CatalogueFiles\LegacyXmlCatalogueStoreTests.vb" />
-    <Compile Include="CatalogueFiles\NativeXmlCatalogueStoreTests.vb" />
-    <Compile Include="CatalogueRevisionDifferentialTests.vb" />
-    <Compile Include="CatalogueSessionDifferentialTests.vb" />
-    <Compile Include="DomainContractTests.vb" />
-    <Compile Include="DocumentIdentityContractTests.vb" />
-    <Compile Include="SemanticValueContractTests.vb" />
-    <Compile Include="ProfileRepresentabilityContractTests.vb" />
-    <Compile Include="CanonicalDocumentContractTests.vb" />
-    <Compile Include="NativeCatalogueContractTests.vb" />
-    <Compile Include="PreferenceFormatContractTests.vb" />
-    <Compile Include="LegacySettingsProfileLocatorTests.vb" />
-    <Compile Include="LegacySettingsProfileReaderTests.vb" />
-    <Compile Include="LegacyUserSettingsImporterTests.vb" />
-    <Compile Include="UpdateCheckScheduleTryParseStoredTests.vb" />
-    <Compile Include="UpdateReleaseManifestTests.vb" />
-    <Compile Include="UpdateEndpointTransportTests.vb" />
-    <Compile Include="UserPreferencesServiceTests.vb" />
-    <Compile Include="UserPreferencesSnapshotTests.vb" />
-    <Compile Include="XmlUserPreferencesStoreTests.vb" />
-    <Compile Include="Workspace\WorkspaceControllerTests.vb" />
-    <Compile Include="Workspace\BrandWorkspacePresenterTests.vb" />
-    <Compile Include="Workspace\BrandWorkspaceFormContractTests.vb" />
-    <Compile Include="Workspace\BrandWorkspacePerformanceTests.vb" />
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\..\src\C3.Domain\C3.Domain.csproj">
-      <Project>{9C51184F-1A7B-4B57-B70C-3A5400F62BA1}</Project>
-      <Name>C3.Domain</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\src\C3.Catalogue\C3.Catalogue.csproj">
-      <Project>{2E89D5C5-31B4-4E04-881A-81597F4E962E}</Project>
-      <Name>C3.Catalogue</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\src\C3.Infrastructure\C3.Infrastructure.csproj">
-      <Project>{BDF6C715-A5C6-4776-A5A1-7599F47610E0}</Project>
-      <Name>C3.Infrastructure</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\src\C3.Presentation.WinForms\C3.Presentation.WinForms.csproj">
-      <Project>{5E401BD5-DA4E-44E6-8E0C-7034B36F6A71}</Project>
-      <Name>C3.Presentation.WinForms</Name>
-    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
 </Project>

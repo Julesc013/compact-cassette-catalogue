@@ -9,13 +9,13 @@ The contract has three parts:
 - This document defines semantic invariants that XSD cannot express clearly.
 - `fixtures/catalogues/v1.1.0` contains executable examples and regression input.
 
-The specification and fixtures are language-neutral. A future C3 implementation
-must pass the same contract; it is not required to reuse the VB.NET code.
+The specification and fixtures are language-neutral. C3 1.3.0 must preserve
+this contract through its original DataSet implementation.
 
 ## Document shape
 
 The document element is `Catalogue`. Its children are repeated row elements from
-six logical tables:
+six logical tables, in this order:
 
 1. `Information`
 2. `Counters`
@@ -24,21 +24,19 @@ six logical tables:
 5. `Models`
 6. `Tapes`
 
-This shape is the data-only XML emitted by the historic .NET `DataSet.WriteXml`
+This is the data-only XML emitted by the historic .NET `DataSet.WriteXml`
 implementation. Empty tables may have no row element. Element names and casing
 are compatibility-sensitive.
 
 ## Required semantic records
 
-The `Information` table must contain exactly one row whose `Information` value is
-`File Version`. Its `Value` is normalized by trimming surrounding whitespace and
-reading the leading three numeric components. Thus a historical value such as
-`1.1.0b1` identifies format 1.1.0 for compatibility checking.
+`Information` contains exactly one `File Version` row. Compatibility checks trim
+its value and read the leading three numeric components, so a historical value
+such as `1.1.0b1` identifies format 1.1.0.
 
-The `Counters` rows are historical serialized data, not authoritative totals.
-Readers calculate Deck, Brand, Model, and Tape counts from their corresponding
-rows after loading. Writers may preserve and normalize the counter rows for old
-clients.
+`Counters` rows are historical serialized data, not authoritative totals.
+Readers calculate Deck, Brand, Model, and Tape counts from actual rows after
+loading. Writers may preserve and normalize counter rows for old clients.
 
 ## Keys in format 1.1.0
 
@@ -47,35 +45,32 @@ clients.
 - `Decks.Name` is unique and non-empty.
 - `Tapes.IdentifierShort` is unique and non-empty.
 
-These are legacy user-visible keys. They cannot be silently rewritten in v1.1.0.
+These are legacy user-visible keys. C3 1.3.0 cannot silently rewrite them.
 Stable opaque IDs require a future versioned catalogue format and migration.
 
-## Compatibility behavior
+## Compatibility behaviour
 
 Readers:
 
-- securely parse with DTD processing prohibited and external resolution disabled;
-- require the root, row, and field elements to remain unqualified and scalar
-  fields to contain no nested elements;
-- reject malformed XML, a missing file version, and unsupported format versions;
+- parse securely with DTD processing prohibited and external resolution disabled;
+- reject malformed XML, missing file versions, and unsupported formats;
 - load into temporary state and validate before replacing the active catalogue;
 - accept omitted optional values and empty tables produced by historical C3;
-- parse XML numeric/date values using XML/invariant rules; and
-- report a typed, actionable failure without exposing the old catalogue to
-  partial input.
+- parse XML numbers and dates using XML/invariant rules; and
+- report an actionable failure without exposing active state to partial input.
 
 Writers:
 
-- preserve the v1.1.0 element names and primitive types;
-- emit deterministic table/column ordering;
-- use XML/invariant representations for dates, numbers, and booleans;
-- write to a temporary file, flush, reopen, and validate before replacement; and
-- never clear dirty state until the destination is known to contain the intended
-  snapshot.
+- preserve v1.1.0 element names and primitive types;
+- emit deterministic table and column order;
+- use XML/invariant representations for dates, numbers, and Boolean values;
+- write to a same-directory temporary file, flush, reopen, and validate it before
+  replacement; and
+- never clear dirty state until the destination contains the intended snapshot.
 
 ## Limits
 
 The application may impose documented size, depth, and text-length limits to
-protect memory on legacy systems. Such limits must fail explicitly and must not
-modify the active session. Unknown elements are compatibility errors unless a
-future specification explicitly defines an extension mechanism.
+protect memory on legacy systems. A limit must fail explicitly without changing
+the active session. Unknown elements are compatibility errors unless a future
+format explicitly defines an extension mechanism.

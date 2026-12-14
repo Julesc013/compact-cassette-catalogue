@@ -1,41 +1,14 @@
-# Support
+# Getting help with C3
 
-Use the [versioned documentation index](docs/README.md) and project
-[wiki](https://github.com/Julesc013/compact-cassette-catalogue/wiki) for current
-usage material, and
-[GitHub Issues](https://github.com/Julesc013/compact-cassette-catalogue/issues)
-for reproducible bugs and focused feature requests.
+Downloads are on [GitHub Releases](https://github.com/Julesc013/compact-cassette-catalogue/releases).
+The [wiki](https://github.com/Julesc013/compact-cassette-catalogue/wiki) explains
+catalogue operations. Test prereleases on a copy in a different folder and
+keep the original until you have verified the saved copy after reopening it.
 
-Before reporting a bug:
-
-1. confirm the C3 version and build lane in the About or build information;
-2. reproduce with the latest available release if practical;
-3. keep a backup of the affected catalogue;
-4. note the exact workflow and error text; and
-5. remove private data from catalogues, screenshots, and diagnostics.
-
-Include the package lane (`win-x86-net40` or `win-x64-net48`), update channel,
-Windows version, .NET Framework version, catalogue format/source producer, and
-whether the problem also occurs with a new blank catalogue.
-
-Only GitHub-release assets identified as `supported` or `preview` by their
-release evidence are publicly distributed C3 builds. An internal alpha tag,
-branch build, loose executable, future reserved profile, or planned setup
-binding is not a supported download. See the
-[distribution doctrine](docs/development/distribution.md) for the complete status
-vocabulary and artifact contract.
-
-For C3 2.0 migration work, also include:
-
-- catalogue operating mode (legacy, convert-copy, native, export, or read-only);
-- the operation and last completed step;
-- whether the original and backup remain unchanged;
-- any migration/loss/recovery report identifier after removing private paths; and
-- whether C3 1.x can still open the relevant legacy/output copy.
-
-For settings issues, say whether this was first 2.0 launch, a repeated launch, a
-new Windows profile, or a side-by-side 1.x/2.x profile. Never attach `user.config`
-without reviewing it for private paths and values.
-
-Security vulnerabilities must follow [SECURITY.md](SECURITY.md), not a public
-issue. Support is community-maintained and no response-time guarantee is made.
+For a crash, record what you clicked, the exact error and exception type,
+the first C3 method in the stack trace, and whether your previous file still
+opens. Include Windows, language and regional format, C3 version and x86 or
+x64. Check whether the same steps fail with a disposable blank catalogue.
+Open a [bug report](https://github.com/Julesc013/compact-cassette-catalogue/issues/new/choose)
+with a small synthetic example. Remove private paths and personal data.
+For security reports, follow [the private reporting process](SECURITY.md).

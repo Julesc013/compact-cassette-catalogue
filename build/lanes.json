@@ -1,26 +1,47 @@
 {
   "schemaVersion": 1,
-  "product": "C3",
+  "product": "Compact Cassette Catalogue",
+  "sourceProject": "Compact Cassette Catalogue/Compact Cassette Catalogue.vbproj",
   "lanes": [
     {
       "id": "win-x86-net40",
-      "project": "src/C3.WinForms/C3.WinForms.Net40.vbproj",
-      "configuration": "Release",
       "platform": "x86",
+      "platformTarget": "x86",
       "targetFramework": "v4.0",
-      "outputDirectory": "artifacts/bin/win-x86-net40/Release",
-      "runtimeClaim": "Windows XP SP3 or newer",
-      "distribution": "portable"
+      "appConfig": "Compact Cassette Catalogue/App.config",
+      "toolset": "14",
+      "status": "required",
+      "runtimeClaim": "Windows XP SP3 x86 or newer"
+    },
+    {
+      "id": "win-x64-net40",
+      "platform": "x64",
+      "platformTarget": "x64",
+      "targetFramework": "v4.0",
+      "appConfig": "Compact Cassette Catalogue/App.config",
+      "toolset": "14",
+      "status": "recommended",
+      "runtimeClaim": "Windows 7 SP1 x64 or newer; Windows XP x64 unclaimed"
     },
     {
       "id": "win-x64-net48",
-      "project": "src/C3.WinForms/C3.WinForms.Net48.vbproj",
-      "configuration": "Release",
       "platform": "x64",
+      "platformTarget": "x64",
       "targetFramework": "v4.8",
-      "outputDirectory": "artifacts/bin/win-x64-net48/Release",
-      "runtimeClaim": "Windows 7 SP1 or newer, 64-bit",
-      "distribution": "portable"
+      "appConfig": "build/config/net48/App.config",
+      "toolset": "15",
+      "status": "required",
+      "runtimeClaim": "Windows 7 SP1 x64 or newer with .NET Framework 4.8"
+    },
+    {
+      "id": "win-x64-net481",
+      "platform": "x64",
+      "platformTarget": "x64",
+      "targetFramework": "v4.8.1",
+      "appConfig": "build/config/net481/App.config",
+      "toolset": "17",
+      "status": "required",
+      "runtimeClaim": "Windows 10 22H2 x64 or Windows 11 x64"
     }
   ]
 }
